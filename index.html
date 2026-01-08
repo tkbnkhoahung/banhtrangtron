@@ -3,7 +3,7 @@
  <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bánh Tráng Tr     n</title>
+  <title>Bánh Tráng Trộn</title>
   <script src="/_sdk/element_sdk.js"></script>
   <script src="/_sdk/data_sdk.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -38,18 +38,12 @@
 
     const menuItems = [
       { id: 1, name: "Bánh Tráng Trộn Đặc Biệt", price: 30000, description: "Đầy đủ topping, sốt đặc biệt" },
-      { id: 2, name: "Bánh Tráng Trộn Cơ Bản", price: 20000, description: "Vị truy  n thống, đơn giản" },
+      { id: 2, name: "Bánh Tráng Trộn Cơ Bản", price: 20000, description: "Vị truyền thống, đơn giản" },
       { id: 3, name: "Bánh Tráng Trộn Bò Khô", price: 35000, description: "Thêm bò khô thơm ngon" },
       { id: 4, name: "Bánh Tráng Trộn Tôm Khô", price: 32000, description: "Tôm khô giòn tan" },
       { id: 5, name: "Bánh Tráng Trộn Sa Tế", price: 28000, description: "Vị cay nồng đặc trưng" },
       { id: 6, name: "Bánh Tráng Trộn Phô Mai", price: 38000, description: "Kết hợp phô mai béo ngậy" }
     ];
-
-    let orderItems = [];
-    let currentOrders = [];
-    let currentView = 'menu';
-    let isLoadingOrder = false;
-    let appliedVoucher = null;
 
     const vouchers = [
       { code: "GIAM10", discount: 10, type: "percent", minOrder: 0, description: "Giảm 10%" },
@@ -57,6 +51,12 @@
       { code: "GIAM30", discount: 30, type: "percent", minOrder: 100000, description: "Giảm 30% cho đơn từ 100k" },
       { code: "FREESHIP", discount: 15000, type: "fixed", minOrder: 30000, description: "Miễn phí ship cho đơn từ 30k" }
     ];
+
+    let orderItems = [];
+    let currentOrders = [];
+    let currentView = 'menu';
+    let isLoadingOrder = false;
+    let appliedVoucher = null;
 
     const dataHandler = {
       onDataChanged(data) {
@@ -268,8 +268,6 @@
     function applyVoucher() {
       const voucherInput = document.getElementById('voucher-input');
       const voucherCode = voucherInput.value.trim().toUpperCase();
-      const config = window.elementSdk?.config || defaultConfig;
-      const primaryColor = config.primary_action_color || defaultConfig.primary_action_color;
       
       if (!voucherCode) {
         showMessage('Vui lòng nhập mã voucher', '#ff4444');
@@ -290,7 +288,7 @@
       }
 
       appliedVoucher = voucher;
-      showMessage(`✓ Áp dụng voucher thành công!`, '#4CAF50');
+      showMessage('✓ Áp dụng voucher thành công!', '#4CAF50');
       renderCartView();
     }
 
@@ -336,7 +334,6 @@
       
       app.innerHTML = `
         <div class="main-wrapper" style="min-height: 100%; display: flex; flex-direction: column; background-color: ${backgroundColor};">
-          <!-- Header -->
           <header style="background: linear-gradient(135deg, ${primaryColor} 0%, ${secondaryColor} 100%); padding: 40px 20px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
             <div style="max-width: 1200px; margin: 0 auto;">
               <h1 id="shop-name" style="font-size: ${baseSize * 2}px; font-weight: 700; color: white; margin: 0 0 10px 0; font-family: ${customFont}, ${baseFontStack};">${config.shop_name || defaultConfig.shop_name}</h1>
@@ -344,7 +341,6 @@
             </div>
           </header>
 
-          <!-- Navigation -->
           <nav style="background-color: ${surfaceColor}; padding: 15px 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100;">
             <div style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
               <div style="display: flex; gap: 15px; flex-wrap: wrap;">
@@ -361,7 +357,6 @@
             </div>
           </nav>
 
-          <!-- Menu Content -->
           <main style="flex: 1; padding: 40px 20px;">
             <div style="max-width: 1200px; margin: 0 auto;">
               <h2 id="menu-title" style="font-size: ${baseSize * 1.75}px; font-weight: 700; color: ${textColor}; margin: 0 0 30px 0; text-align: center; font-family: ${customFont}, ${baseFontStack};">${config.menu_title || defaultConfig.menu_title}</h2>
@@ -373,7 +368,7 @@
                   
                   return `
                     <div class="menu-card" style="background-color: ${surfaceColor}; border-radius: 16px; padding: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s, box-shadow 0.3s; cursor: pointer;" onmouseenter="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.12)';" onmouseleave="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.08)';">
-                      <div style="font-size: 48px; margin-bottom: 15px; text-align: center;">    </div>
+                      <div style="font-size: 48px; margin-bottom: 15px; text-align: center;">🥙</div>
                       <h3 class="card-title" style="font-size: ${baseSize * 1.25}px; font-weight: 600; color: ${textColor}; margin: 0 0 10px 0; font-family: ${customFont}, ${baseFontStack};">${item.name}</h3>
                       <p class="card-description" style="font-size: ${baseSize * 0.9}px; color: ${textColor}; opacity: 0.7; margin: 0 0 15px 0; font-family: ${customFont}, ${baseFontStack};">${item.description}</p>
                       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
@@ -396,7 +391,6 @@
             </div>
           </main>
 
-          <!-- Footer -->
           <footer style="background-color: ${surfaceColor}; padding: 30px 20px; text-align: center; box-shadow: 0 -2px 4px rgba(0,0,0,0.1); margin-top: 40px;">
             <div style="max-width: 1200px; margin: 0 auto;">
               <p id="contact-phone" style="font-size: ${baseSize}px; color: ${textColor}; margin: 0 0 10px 0; font-family: ${customFont}, ${baseFontStack};">📞 ${config.contact_phone || defaultConfig.contact_phone}</p>
@@ -422,9 +416,12 @@
       const app = document.getElementById('app');
       app.style.backgroundColor = backgroundColor;
       
+      const subtotal = getTotalPrice();
+      const discount = calculateDiscount(subtotal);
+      const finalPrice = getFinalPrice();
+      
       app.innerHTML = `
         <div class="main-wrapper" style="min-height: 100%; display: flex; flex-direction: column; background-color: ${backgroundColor};">
-          <!-- Header -->
           <header style="background: linear-gradient(135deg, ${primaryColor} 0%, ${secondaryColor} 100%); padding: 40px 20px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
             <div style="max-width: 1200px; margin: 0 auto;">
               <h1 style="font-size: ${baseSize * 2}px; font-weight: 700; color: white; margin: 0 0 10px 0; font-family: ${customFont}, ${baseFontStack};">${config.shop_name || defaultConfig.shop_name}</h1>
@@ -432,7 +429,6 @@
             </div>
           </header>
 
-          <!-- Navigation -->
           <nav style="background-color: ${surfaceColor}; padding: 15px 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100;">
             <div style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
               <div style="display: flex; gap: 15px; flex-wrap: wrap;">
@@ -443,7 +439,6 @@
             </div>
           </nav>
 
-          <!-- Cart Content -->
           <main style="flex: 1; padding: 40px 20px;">
             <div style="max-width: 800px; margin: 0 auto;">
               <h2 style="font-size: ${baseSize * 1.75}px; font-weight: 700; color: ${textColor}; margin: 0 0 30px 0; font-family: ${customFont}, ${baseFontStack};">🛒 Giỏ hàng của bạn</h2>
@@ -472,7 +467,6 @@
                 </div>
 
                 <div class="checkout-card" style="background-color: ${surfaceColor}; border-radius: 12px; padding: 30px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
-                  <!-- Voucher Section -->
                   <div style="margin-bottom: 25px; padding: 20px; background-color: ${backgroundColor}; border-radius: 10px;">
                     <h3 style="font-size: ${baseSize * 1.1}px; font-weight: 600; color: ${textColor}; margin: 0 0 15px 0; font-family: ${customFont}, ${baseFontStack};">🎟️ Mã giảm giá</h3>
                     
@@ -485,48 +479,47 @@
                         <button onclick="removeVoucher()" style="padding: 8px 16px; background-color: ${secondaryColor}; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: ${baseSize * 0.9}px; font-family: ${customFont}, ${baseFontStack}; transition: opacity 0.2s;" onmouseenter="this.style.opacity='0.8'" onmouseleave="this.style.opacity='1'">Xóa</button>
                       </div>
                     ` : `
-                      <div style="display: flex; gap: 10px;">
-                        <input type="text" id="voucher-input" placeholder="Nhập mã voucher" style="flex: 1; padding: 12px; border: 2px solid ${backgroundColor}; border-radius: 8px; font-size: ${baseSize}px; font-family: ${customFont}, ${baseFontStack}; background-color: ${surfaceColor}; color: ${textColor};">
+                      <div style="display: flex; gap: 10px; margin-bottom: 12px;">
+                        <input type="text" id="voucher-input" placeholder="Nhập mã voucher" style="flex: 1; padding: 12px; border: 2px solid ${backgroundColor}; border-radius: 8px; font-size: ${baseSize}px; font-family: ${customFont}, ${baseFontStack}; background-color: ${surfaceColor}; color: ${textColor}; box-sizing: border-box;">
                         <button onclick="applyVoucher()" class="btn-primary" style="padding: 12px 24px; background-color: ${primaryColor}; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: ${baseSize}px; font-family: ${customFont}, ${baseFontStack}; transition: opacity 0.2s; white-space: nowrap;" onmouseenter="this.style.opacity='0.8'" onmouseleave="this.style.opacity='1'">Áp dụng</button>
                       </div>
-                      <div style="margin-top: 12px; font-size: ${baseSize * 0.85}px; color: ${textColor}; opacity: 0.6; font-family: ${customFont}, ${baseFontStack};">
-                        Thử: GIAM10, GIAM20K, GIAM30, FREESHIP
+                      <div style="font-size: ${baseSize * 0.85}px; color: ${textColor}; opacity: 0.6; font-family: ${customFont}, ${baseFontStack};">
+                        Mã gợi ý: GIAM10, GIAM20K, GIAM30, FREESHIP
                       </div>
                     `}
                   </div>
 
-                  <!-- Price Summary -->
                   <div style="margin-bottom: 25px;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
                       <span style="font-size: ${baseSize}px; color: ${textColor}; font-family: ${customFont}, ${baseFontStack};">Tạm tính:</span>
-                      <span style="font-size: ${baseSize}px; color: ${textColor}; font-family: ${customFont}, ${baseFontStack};">${getTotalPrice().toLocaleString('vi-VN')}đ</span>
+                      <span style="font-size: ${baseSize}px; color: ${textColor}; font-family: ${customFont}, ${baseFontStack};">${subtotal.toLocaleString('vi-VN')}đ</span>
                     </div>
-                    ${appliedVoucher ? `
+                    ${discount > 0 ? `
                       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
                         <span style="font-size: ${baseSize}px; color: ${primaryColor}; font-family: ${customFont}, ${baseFontStack};">Giảm giá:</span>
-                        <span style="font-size: ${baseSize}px; color: ${primaryColor}; font-weight: 600; font-family: ${customFont}, ${baseFontStack};">-${calculateDiscount(getTotalPrice()).toLocaleString('vi-VN')}đ</span>
+                        <span style="font-size: ${baseSize}px; color: ${primaryColor}; font-weight: 600; font-family: ${customFont}, ${baseFontStack};">-${discount.toLocaleString('vi-VN')}đ</span>
                       </div>
                     ` : ''}
                   </div>
 
                   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; padding: 20px; background-color: ${backgroundColor}; border-radius: 10px;">
                     <span style="font-size: ${baseSize * 1.3}px; font-weight: 700; color: ${textColor}; font-family: ${customFont}, ${baseFontStack};">Tổng cộng:</span>
-                    <span style="font-size: ${baseSize * 1.5}px; font-weight: 700; color: ${primaryColor}; font-family: ${customFont}, ${baseFontStack};">${getFinalPrice().toLocaleString('vi-VN')}đ</span>
+                    <span style="font-size: ${baseSize * 1.5}px; font-weight: 700; color: ${primaryColor}; font-family: ${customFont}, ${baseFontStack};">${finalPrice.toLocaleString('vi-VN')}đ</span>
                   </div>
 
                   <form id="checkout-form" style="display: flex; flex-direction: column; gap: 20px;">
                     <div>
-                      <label class="form-label" style="display: block; font-size: ${baseSize}px; font-weight: 600; color: ${textColor}; margin-bottom: 8px; font-family: ${customFont}, ${baseFontStack};">Tên khách hàng *</label>
-                      <input type="text" id="customer-name" required class="form-input" style="width: 100%; padding: 12px; border: 2px solid ${backgroundColor}; border-radius: 8px; font-size: ${baseSize}px; font-family: ${customFont}, ${baseFontStack}; background-color: ${surfaceColor}; color: ${textColor}; box-sizing: border-box;" placeholder="Nhập tên c  a bạn">
+                      <label class="form-label" for="customer-name" style="display: block; font-size: ${baseSize}px; font-weight: 600; color: ${textColor}; margin-bottom: 8px; font-family: ${customFont}, ${baseFontStack};">Tên khách hàng *</label>
+                      <input type="text" id="customer-name" required class="form-input" style="width: 100%; padding: 12px; border: 2px solid ${backgroundColor}; border-radius: 8px; font-size: ${baseSize}px; font-family: ${customFont}, ${baseFontStack}; background-color: ${surfaceColor}; color: ${textColor}; box-sizing: border-box;" placeholder="Nhập tên của bạn">
                     </div>
 
                     <div>
-                      <label class="form-label" style="display: block; font-size: ${baseSize}px; font-weight: 600; color: ${textColor}; margin-bottom: 8px; font-family: ${customFont}, ${baseFontStack};">Số điện thoại *</label>
+                      <label class="form-label" for="customer-phone" style="display: block; font-size: ${baseSize}px; font-weight: 600; color: ${textColor}; margin-bottom: 8px; font-family: ${customFont}, ${baseFontStack};">Số điện thoại *</label>
                       <input type="tel" id="customer-phone" required class="form-input" style="width: 100%; padding: 12px; border: 2px solid ${backgroundColor}; border-radius: 8px; font-size: ${baseSize}px; font-family: ${customFont}, ${baseFontStack}; background-color: ${surfaceColor}; color: ${textColor}; box-sizing: border-box;" placeholder="Nhập số điện thoại">
                     </div>
 
                     <div>
-                      <label class="form-label" style="display: block; font-size: ${baseSize}px; font-weight: 600; color: ${textColor}; margin-bottom: 8px; font-family: ${customFont}, ${baseFontStack};">Địa chỉ giao hàng *</label>
+                      <label class="form-label" for="customer-address" style="display: block; font-size: ${baseSize}px; font-weight: 600; color: ${textColor}; margin-bottom: 8px; font-family: ${customFont}, ${baseFontStack};">Địa chỉ giao hàng *</label>
                       <textarea id="customer-address" required class="form-input" rows="3" style="width: 100%; padding: 12px; border: 2px solid ${backgroundColor}; border-radius: 8px; font-size: ${baseSize}px; font-family: ${customFont}, ${baseFontStack}; background-color: ${surfaceColor}; color: ${textColor}; box-sizing: border-box; resize: vertical;" placeholder="Nhập địa chỉ giao hàng"></textarea>
                     </div>
 
@@ -539,7 +532,6 @@
             </div>
           </main>
 
-          <!-- Footer -->
           <footer style="background-color: ${surfaceColor}; padding: 30px 20px; text-align: center; box-shadow: 0 -2px 4px rgba(0,0,0,0.1); margin-top: 40px;">
             <div style="max-width: 1200px; margin: 0 auto;">
               <p style="font-size: ${baseSize}px; color: ${textColor}; margin: 0 0 10px 0; font-family: ${customFont}, ${baseFontStack};">📞 ${config.contact_phone || defaultConfig.contact_phone}</p>
@@ -584,8 +576,6 @@
       const phone = document.getElementById('customer-phone').value;
       const address = document.getElementById('customer-address').value;
 
-      const subtotal = getTotalPrice();
-      const discount = calculateDiscount(subtotal);
       const finalPrice = getFinalPrice();
 
       const orderData = {
@@ -596,7 +586,8 @@
         items: JSON.stringify(orderItems),
         totalPrice: finalPrice,
         orderDate: new Date().toISOString(),
-        status: "Chờ xử lý"
+        status: "Chờ xử lý",
+        voucherUsed: appliedVoucher ? appliedVoucher.code : ""
       };
 
       if (currentOrders.length >= 999) {
@@ -605,24 +596,7 @@
         submitBtn.style.opacity = '1';
         submitBtn.style.backgroundColor = primaryColor;
         submitBtn.textContent = 'Đặt hàng ngay';
-        
-        const messageDiv = document.createElement('div');
-        messageDiv.style.cssText = `
-          position: fixed;
-          top: 20px;
-          left: 50%;
-          transform: translateX(-50%);
-          background-color: #ff4444;
-          color: white;
-          padding: 16px 24px;
-          border-radius: 8px;
-          box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-          z-index: 10000;
-          font-weight: 600;
-        `;
-        messageDiv.textContent = 'Đã đạt giới hạn 999 đơn hàng. Vui lòng xóa đơn hàng cũ trước.';
-        document.body.appendChild(messageDiv);
-        setTimeout(() => messageDiv.remove(), 4000);
+        showMessage('Đã đạt giới hạn 999 đơn hàng. Vui lòng xóa đơn hàng cũ trước.', '#ff4444');
         return;
       }
 
@@ -633,49 +607,14 @@
       if (result.isOk) {
         orderItems = [];
         appliedVoucher = null;
-        
-        const messageDiv = document.createElement('div');
-        messageDiv.style.cssText = `
-          position: fixed;
-          top: 20px;
-          left: 50%;
-          transform: translateX(-50%);
-          background-color: #4CAF50;
-          color: white;
-          padding: 16px 24px;
-          border-radius: 8px;
-          box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-          z-index: 10000;
-          font-weight: 600;
-        `;
-        messageDiv.textContent = '✓ Đặt hàng thành công!';
-        document.body.appendChild(messageDiv);
-        setTimeout(() => messageDiv.remove(), 3000);
-        
+        showMessage('✓ Đặt hàng thành công!', '#4CAF50');
         setTimeout(() => renderOrdersView(), 1000);
       } else {
         submitBtn.disabled = false;
         submitBtn.style.opacity = '1';
         submitBtn.style.backgroundColor = primaryColor;
         submitBtn.textContent = 'Đặt hàng ngay';
-        
-        const messageDiv = document.createElement('div');
-        messageDiv.style.cssText = `
-          position: fixed;
-          top: 20px;
-          left: 50%;
-          transform: translateX(-50%);
-          background-color: #ff4444;
-          color: white;
-          padding: 16px 24px;
-          border-radius: 8px;
-          box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-          z-index: 10000;
-          font-weight: 600;
-        `;
-        messageDiv.textContent = '✗ Đặt hàng thất bại. Vui lòng thử lại.';
-        document.body.appendChild(messageDiv);
-        setTimeout(() => messageDiv.remove(), 3000);
+        showMessage('✗ Đặt hàng thất bại. Vui lòng thử lại.', '#ff4444');
       }
     }
 
@@ -698,7 +637,6 @@
       
       app.innerHTML = `
         <div class="main-wrapper" style="min-height: 100%; display: flex; flex-direction: column; background-color: ${backgroundColor};">
-          <!-- Header -->
           <header style="background: linear-gradient(135deg, ${primaryColor} 0%, ${secondaryColor} 100%); padding: 40px 20px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
             <div style="max-width: 1200px; margin: 0 auto;">
               <h1 style="font-size: ${baseSize * 2}px; font-weight: 700; color: white; margin: 0 0 10px 0; font-family: ${customFont}, ${baseFontStack};">${config.shop_name || defaultConfig.shop_name}</h1>
@@ -706,7 +644,6 @@
             </div>
           </header>
 
-          <!-- Navigation -->
           <nav style="background-color: ${surfaceColor}; padding: 15px 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100;">
             <div style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
               <div style="display: flex; gap: 15px; flex-wrap: wrap;">
@@ -717,7 +654,6 @@
             </div>
           </nav>
 
-          <!-- Orders Content -->
           <main style="flex: 1; padding: 40px 20px;">
             <div style="max-width: 1200px; margin: 0 auto;">
               <h2 style="font-size: ${baseSize * 1.75}px; font-weight: 700; color: ${textColor}; margin: 0 0 30px 0; font-family: ${customFont}, ${baseFontStack};">📋 Danh sách đơn hàng</h2>
@@ -746,6 +682,7 @@
                         <div style="margin-bottom: 15px; padding: 15px; background-color: ${backgroundColor}; border-radius: 8px;">
                           <p class="order-text" style="font-size: ${baseSize * 0.9}px; color: ${textColor}; margin: 0 0 5px 0; font-family: ${customFont}, ${baseFontStack};"><strong>📞</strong> ${order.phone}</p>
                           <p class="order-text" style="font-size: ${baseSize * 0.9}px; color: ${textColor}; margin: 0; font-family: ${customFont}, ${baseFontStack};"><strong>📍</strong> ${order.address}</p>
+                          ${order.voucherUsed ? `<p class="order-text" style="font-size: ${baseSize * 0.9}px; color: ${primaryColor}; margin: 5px 0 0 0; font-weight: 600; font-family: ${customFont}, ${baseFontStack};"><strong>🎟️</strong> ${order.voucherUsed}</p>` : ''}
                         </div>
 
                         <div style="margin-bottom: 15px;">
@@ -770,7 +707,6 @@
             </div>
           </main>
 
-          <!-- Footer -->
           <footer style="background-color: ${surfaceColor}; padding: 30px 20px; text-align: center; box-shadow: 0 -2px 4px rgba(0,0,0,0.1); margin-top: 40px;">
             <div style="max-width: 1200px; margin: 0 auto;">
               <p style="font-size: ${baseSize}px; color: ${textColor}; margin: 0 0 10px 0; font-family: ${customFont}, ${baseFontStack};">📞 ${config.contact_phone || defaultConfig.contact_phone}</p>
@@ -860,5 +796,5 @@
 
     init();
   </script>
- <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ba859a6d094402f',t:'MTc2Nzg0MDIzNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ba863e356ed81bc',t:'MTc2Nzg0MDY1Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
